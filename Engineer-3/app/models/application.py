@@ -29,6 +29,7 @@ class Application(Base):
         Enum(ApplicationStatus, native_enum=False, length=20),
         default=ApplicationStatus.APPLIED,
     )
+    job_url: Mapped[str | None] = mapped_column(String(500), default=None)
 
     notes: Mapped[str | None] = mapped_column(Text, default=None)
     created_at: Mapped[datetime] = mapped_column(
