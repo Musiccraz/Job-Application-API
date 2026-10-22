@@ -6,4 +6,4 @@ class ApplicationStatus(str, Enum):
     INTERVIEW = "Interview"
     OFFER = "Offer"
     REJECTED = "Rejected"
-    WITHDRAW = "Withdrawn"
+    WITHDRAWN = "Withdrawn"

@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     app_name: str = "Job Application Tracker API"
     database_url: str = "sqlite+aiosqlite:///./app.db"
     jwt_secret_key: str
-    jwt_algorthim: str = "HS256"
+    jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
     reminder_after_days: int = 7
 
