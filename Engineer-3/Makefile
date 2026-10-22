@@ -7,3 +7,9 @@ lint:
 
 run:
 	uv run uvicorn app.main:app --reload
+
+migrate:
+	uv run alembic upgrade head
+
+seed:
+	uv run python -m app.db.seed
