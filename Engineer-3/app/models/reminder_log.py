@@ -24,7 +24,8 @@ class ReminderLog(Base):
         ForeignKey("applications.id", ondelete="CASCADE"), index=True
     )
     company_name: Mapped[str] = mapped_column(String(255))
-    status: Mapped[str] = mapped_column(String(255))
+    role: Mapped[str] = mapped_column(String(255))
+    status: Mapped[str] = mapped_column(String(20))
     reminder_period: Mapped[int] = mapped_column(Integer)
     reminded_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow
