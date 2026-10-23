@@ -47,3 +47,7 @@ class ApplicationPage(BaseModel):
     total: int
     skip: int
     limit: int
+
+
+class NotesUpdate(BaseModel):
+    notes: str | None = Field(default=None, max_length=5000)

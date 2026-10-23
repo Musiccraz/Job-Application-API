@@ -9,6 +9,7 @@ from app.schemas.application import (
     ApplicationPage,
     ApplicationRead,
     ApplicationUpdate,
+    NotesUpdate,
 )
 from app.services import application_service as svc
 
@@ -86,5 +87,15 @@ async def delete_application(
 ):
     try:
         await svc.delete_application(db, current_user.id, application_id)
+    except svc.ApplicationNotFoundError as exc:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail=NOT_FOUND) from exc
+
+
+@router.put("/{application_id}/notes", response_model=ApplicationRead)
+async def update_notes(
+    application_id: int, data: NotesUpdate, db: DbSession, current_user: CurrentUser
+):
+    try:
+        return await svc.update_notes(db, current_user.id, application_id, data.notes)
     except svc.ApplicationNotFoundError as exc:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail=NOT_FOUND) from exc

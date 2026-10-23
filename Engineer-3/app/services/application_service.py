@@ -151,3 +151,12 @@ async def delete_application(
         raise ApplicationNotFoundError
     await db.delete(application)
     await db.commit()
+
+
+async def update_notes(
+    db: AsyncSession, user_id: int, application_id: int, notes: str | None
+) -> Application:
+    application = await get_owned_application(db, user_id, application_id)
+    application.notes = notes
+    await db.commit()
+    return await get_owned_application(db, user_id, application_id)
