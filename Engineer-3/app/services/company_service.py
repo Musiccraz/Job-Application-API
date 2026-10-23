@@ -6,15 +6,14 @@ from app.models import Company
 from app.schemas.company import CompanyCreate
 
 
-class CompanyAlreadyExitsError(Exception):
+class CompanyAlreadyExistsError(Exception):
     pass
 
 
-async def create_company(db: AsyncSession, data: CompanyCreate):
+async def create_company(db: AsyncSession, data: CompanyCreate) -> Company:
     existing = await db.scalar(select(Company).where(Company.name == data.name))
-
     if existing is not None:
-        raise CompanyAlreadyExitsError
+        raise CompanyAlreadyExistsError
 
     company = Company(name=data.name, website=data.website)
     db.add(company)
@@ -22,7 +21,8 @@ async def create_company(db: AsyncSession, data: CompanyCreate):
         await db.commit()
     except IntegrityError as exc:
         await db.rollback()
-        raise CompanyAlreadyExitsError from exc
+        print("INTEGRITY ERROR:", exc)
+        raise CompanyAlreadyExistsError from exc
     return company
 
 

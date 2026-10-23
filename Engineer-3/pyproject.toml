@@ -26,3 +26,12 @@ dev = [
 
 [tool.ruff]
 extend-exclude = ["alembic"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/db/seed.py"]
+concurrency = ["greenlet", "thread"]

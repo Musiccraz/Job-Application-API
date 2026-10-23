@@ -14,6 +14,6 @@ class Company(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(255), unique=True, index=True)
-    website: Mapped[str] = mapped_column(String(255), default=None)
+    website: Mapped[str | None] = mapped_column(String(255), default=None)
 
     applications: Mapped[list["Application"]] = relationship(back_populates="company")

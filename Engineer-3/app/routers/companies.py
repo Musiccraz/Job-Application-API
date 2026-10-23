@@ -13,9 +13,9 @@ router = APIRouter(
 async def create_company(data: CompanyCreate, db: DbSession):
     try:
         return await company_service.create_company(db, data)
-    except company_service.CompanyAlreadyExitsError as exc:
+    except company_service.CompanyAlreadyExistsError as exc:
         raise HTTPException(
-            status.HTTP_409_CONFLICT, detail="Company already exist"
+            status.HTTP_409_CONFLICT, detail="Company already exists"
         ) from exc
 
 

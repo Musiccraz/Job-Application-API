@@ -20,7 +20,7 @@ class InterviewStageUpdate(BaseModel):
 
     stage_name: str | None = Field(default=None, min_length=1, max_length=255)
     scheduled_at: datetime | None = None
-    outcome_at: str | None = None
+    outcome: StageOutcome | None = None
     details: str | None = None
 
 
